@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LOW END — design tokens
+   Palette: amp cabinet wood + brass hardware + steel strings
+   ============================================================ */
+:root {
+  --bg: #14110d;
+  --bg-panel: #1c1712;
+  --bg-panel-raised: #221b14;
+  --bg-inset: #100d0a;
+  --hairline: #33291c;
+  --hairline-soft: #241d15;
+
+  --brass: #c89b3c;
+  --brass-bright: #e0b658;
+  --brass-dim: #8a6b29;
+
+  --string: #9ca3a8;
+  --string-dim: #5c6266;
+
+  --record: #b5443a;
+  --record-bright: #d15a4d;
+
+  --learning: #7a8ca3;
+  --practicing: #c89b3c;
+  --mastered: #6b8f5e;
+
+  --text-primary: #ede6d6;
+  --text-muted: #a89e8c;
+  --text-faint: #6b6255;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --grain-opacity: 0.035;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 155, 60, 0.06), transparent),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+}
+
+::selection {
+  background: var(--brass-dim);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-inset);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass-dim);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Knurled brass knob texture, reused on interactive controls */
+.knurl {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,0.35), transparent 40%),
+    conic-gradient(from 0deg, #d9ae5e, #a97e2e, #d9ae5e, #a97e2e, #d9ae5e, #a97e2e, #d9ae5e, #a97e2e, #d9ae5e);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.3);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--hairline-soft);
+  box-shadow: var(--shadow-panel);
+}
